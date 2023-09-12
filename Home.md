@@ -49,3 +49,12 @@ I know - same name as mine!! Also, looking at it, we have a lot in common in ter
 
 Looks like Eyal has done the work here - and rather well. So I will shamelessly take a good look.
 It is in C++ (no problem for me with over 20years of C++ under my belt) - so I will try to make Python like.
+
+I may be in luck. Turns out, Eyal is using the Geos project, which takes care of building the goemetry and then works things out!
+In python, pyGEOS exists as well as scikit-geometry which has a good documentation.
+
+scikit is conda only. That sells it for pyGEOS which means I can really do the same as Eyal.
+
+Step 1:
+--------
+Collect disjoints elements from KiCAD..
