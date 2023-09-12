@@ -1,0 +1,51 @@
+Welcome to the pcb2gcode wiki!
+
+Let me use this page for on-going notes!
+
+# Latest:
+The drilling and routing looks fine.
+I finally figured out an optimum sequence.
+Masso has a tendency to go back to the previous coordinate after a tool change, but not sure what I can do.
+
+
+# Outstanding major
+1. Contour routing
+2. Add a wxPython UI for the KiCAD plugin, so the settings can be managed from KiCAD in the same way the excellent eagle pcb2gcode use to do.
+2. Milling? - One day maybe if people show sufficient interest
+
+# Outstanding minor
+1. Validate that angle oblong holes a drilled correctly!
+
+# Notes:
+
+## Contour routing
+Oh my! I had no idea this was going to be so complex!
+The contour is of the layer: Edge.Cuts
+Access to this layer 'Drawing' objects is done through BOARD.GetDrawings()
+For each Drawing - quick layer check and into a list.
+
+Each drawing can be one off:
+* Segment (A -> B)
+* Circle (Centre, Radius)
+* arc
+* bezier (oh my!)
+* poly -??
+* rectangle 
+
+These are created in some random order.
+To find out, need to call d.SHAPE_T_asString
+Then 'cast' to the correct type.
+
+These shapes are 'disjointed' - so we need an algo to put it all together.
+Once we have a solid (which I have yet to find out how). we can work out the inside from the outside.
+
+**That's not all!**
+If solid shapes intersect, we need to work out which one is in which one to apply some XOR logic.
+
+Found this:
+https://github.com/pcb2gcode/pcb2gcode/blob/master
+
+I know - same name as mine!! Also, looking at it, we have a lot in common in terms of concepts, like the units or the rack or the tools...
+
+Looks like Eyal has done the work here - and rather well. So I will shamelessly take a good look.
+It is in C++ (no problem for me with over 20years of C++ under my belt) - so I will try to make Python like.
