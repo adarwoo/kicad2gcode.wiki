@@ -57,4 +57,17 @@ scikit is conda only. That sells it for pyGEOS which means I can really do the s
 
 Step 1:
 --------
-Collect disjoints elements from KiCAD..
+Collect disjoints elements from KiCAD
+=> Eularian Path and graph required. On it!
+
+
+# wxPython addition
+This should be required for the plugin integration. Since KiCAD is wxPython based, the plugin should follow suite.
+It's not a bad choice neither - may be a bit old looking, but for that there is Qt, and Qt is not so open source (compared to wx).
+Also, the plan is to write a schema converter to XRC file. This way, all schemas will create the configuration pages for
+everything that could be configured.
+Based on experience, it is very likely that at some point, this will break through some very specific requirement.
+The idea is to allow adding meta data in the schema to guide the generator. So special cases could be handled using
+special code.
+It would be a shame not to use the schema, given how complete it is.
+Also - I don't want to have to sync the schema and the GUI code. Using the schema, means the content can be reworked with no 
